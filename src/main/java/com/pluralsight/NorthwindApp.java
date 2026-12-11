@@ -18,15 +18,20 @@ public class NorthwindApp {
             System.out.println("Yay! Connected to the Northwind database!");
 
             // SQL query to retrieve the name of every product
-            String query = "SELECT ProductName From products";
+            String query = "SELECT ProductID, ProductName, UnitPrice, UnitsInStock From products";
 
             // execute the query and read through the returned products
             try (Statement statement = connection.createStatement();
                  ResultSet results = statement.executeQuery(query)) {
 
-                // display each product name form the database
+                // display each product name from the database
                 while (results.next()) {
-                    System.out.println(results.getString("ProductName"));
+                    System.out.println(
+                            results.getInt("ProductID") + " | " +
+                            results.getString("ProductName") + " | " +
+                            results.getBigDecimal("UnitPrice") + " | " +
+                            results.getInt("UnitsInStock")
+                    );
                 }
             }
 
